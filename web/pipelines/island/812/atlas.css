@@ -1,0 +1,112 @@
+*{box-sizing:border-box}
+html{scroll-padding-top:10px}
+body,h1,h2,h3{margin:0}
+.wrap{margin:auto}
+.mast,.mast nav,#cameraBar,#cameraTabs,.transport,.under,.picker,.paging{display:flex;align-items:center}
+.mast{height:64px;justify-content:space-between}
+.brand{font:bold 26px/1 Georgia,serif;letter-spacing:-1.3px}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:#17674a;text-decoration:underline;text-underline-offset:5px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;padding:6px 0;cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
+[hidden]{display:none!important}
+.context,#news,.picker span{color:#53665e;font-size:14px}
+h2{font-size:clamp(21px,2vw,32px);font-weight:620}
+p{line-height:1.7;color:#53665e}
+.screening{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,19%,290px);background:#14191b;color:#f9faf6}
+.screen{position:relative;align-self:center;overflow:hidden}
+.screen canvas,#city3d img,#city3d canvas,#agent-tasks canvas{width:100%;display:block;aspect-ratio:16/9}
+#map{cursor:crosshair}
+.stamp,.transport,.key{position:absolute}
+.stamp{top:5%;left:3%;display:grid;gap:4px;text-shadow:0 1px 4px #032f35}
+.stamp b{font:600 clamp(18px,2vw,36px) Georgia,"Microsoft YaHei",sans-serif}
+.stamp span,.key{font-size:clamp(11px,1.05vw,17px)}
+.key{right:3%;top:6%;display:flex;gap:16px}
+.key span{border-bottom:2px solid white}
+.transport{bottom:0;width:100%;gap:18px;padding:5% 3% 1.6%;background:linear-gradient(transparent,#04171fc4)}
+.transport input{accent-color:#ffcb8e;min-width:0;flex:1}
+.transport button{min-width:3em}
+.screening nav{display:grid;grid-template-rows:repeat(9,1fr)}
+.screening button:hover{color:#ffcb8e}
+.screening nav button{display:flex;align-items:center;gap:1.3vw;text-align:left;padding:6px 1.5vw;border-bottom:1px solid #ffffff16;min-height:42px;font-size:clamp(14px,1.14vw,18px)}
+.screening nav small{color:#a9b9b7;font-variant-numeric:tabular-nums}
+.screening nav button[aria-current=true]{background:#272f30;box-shadow:inset 3px 0 #ffc17a}
+.screening nav button[aria-current=true] small{color:#ffcb8e}
+.under{justify-content:space-between;padding:10px 0;border-bottom:1px solid #c3cbc0;gap:10px;margin-bottom:26px;font-size:14px;font-weight:600}
+#news{font-weight:400}
+#notes,.rules{display:grid;gap:26px;padding:20px 0;grid-template-columns:1fr 1fr}
+#events{margin:0;line-height:1.8;max-height:215px;overflow:auto}
+#cameraBar{gap:18px;min-height:56px}
+#cameraBar h1{margin-right:auto}
+#cameraTabs{flex-wrap:wrap}
+#cameraTabs button{font-size:15px}
+#cameraTabs button[aria-pressed=true],.picker select{background:#153d33;color:white}
+#city3d{position:relative;overflow:hidden;background:#163941;cursor:grab;touch-action:pan-y}
+#city3d :is(img,canvas){transform-origin:center}
+#scene:fullscreen{background:#122b2b;display:grid;align-content:center}
+#scene:fullscreen #city3d{max-height:calc(100vh - 68px);aspect-ratio:16/9;margin:auto;width:min(100vw, (100vh - 68px)*16/9)}
+#zoom{position:absolute;right:14px;bottom:14px;display:grid;background:#fffffff5}
+#zoom button{height:40px;width:40px;font-size:22px;border-top:1px solid #ccc}
+#game-rules,#asset-library{border-top:2px solid #152e27;padding:22px 0 40px;scroll-margin-top:80px}
+.rules{grid-template-columns:repeat(3,1fr)}
+.rules article{padding:20px;background:#fbfbf7}
+.rules p{margin-bottom:0}
+#shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}
+#shelf button{display:grid;text-align:left;padding:18px;gap:7px;background:#fbfbf7;border-top:2px solid #628a74}
+#shelf span{color:#53665e;font-size:14px}
+.picker,.paging{gap:12px;flex-wrap:wrap}
+.picker select,.picker input{padding:9px 12px;border:1px solid var(--page-line);max-width:100%}
+.paging{justify-content:center}
+@media(max-width:900px){
+.screening{grid-template-columns:1fr}
+.screening nav{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+.screening nav button{justify-content:center;gap:6px;font-size:13px}
+#shelf{grid-template-columns:repeat(2,1fr)}
+#notes,.rules{grid-template-columns:1fr}
+#news{display:none}
+}
+@media(max-width:810px){
+.mast{flex-wrap:wrap;height:80px}
+.mast nav{order:3;width:100%}
+#cameraBar{flex-wrap:wrap;gap:5px}
+#cameraTabs{order:3;width:100%;justify-content:space-between}
+#overview #cameraTabs button{font-size:13px;padding:6px}
+#zoom{display:flex;right:5px;bottom:5px}
+#zoom button{width:30px;height:30px;font-size:16px}
+.key,.stamp span{display:none}
+#shelf button{padding:10px}
+.transport{font-size:13px}
+}
+
+
+#sources{margin:-14px 0 30px;color:var(--page-muted);line-height:1.65}
+#sources summary{cursor:pointer;color:var(--page-ink)}
+#sources a,#asset-library p a{text-decoration:underline;text-underline-offset:4px}
+#evaluation .section-title{flex-wrap:wrap}
+#evaluation .section-title+p{color:#894426}
+#visitLot{color:inherit;font:inherit;border:none;background:none;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:4px}
+.plan-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding-top:10px;font-size:14px}
+.plan-tools button{display:flex;align-items:center;gap:7px;padding:7px 8px}
+.plan-tools button[aria-pressed=true]{background:#e2e9df;box-shadow:inset 0 -2px var(--symbol,#153d33);font-weight:600}
+.plan-tools [data-site=L0043]{margin-left:auto}
+.plan-tools [data-layer]::before{content:"";display:block;width:12px;height:12px;background:var(--symbol)}
+.plan-tools [data-layer=water]{--symbol:#006aa1}
+.plan-tools [data-layer=green]{--symbol:#317c35}
+.plan-tools [data-layer=ditch]{--symbol:#008279}
+.plan-tools [data-layer=risk]{--symbol:#a23820}
+.plan-tools [data-layer=access]{--symbol:#732c78}
+.plan-tools [data-layer=water]::before,.plan-tools [data-layer=ditch]::before{height:3px;width:16px}
+.plan-tools [data-layer=green]::before,.plan-tools [data-layer=access]::before{border-radius:50%}
+.plan-tools [data-layer=risk]::before{clip-path:polygon(50% 0,100% 100%,0 100%)}
+#planHint{font-size:14px;margin:5px 8px}
+.screen.focused .stamp,.screen.focused .key{padding:6px 10px;background:#10342ee0}
+@media(max-width:1100px){
+  .plan-tools{gap:3px}
+  .plan-tools [data-site=L0043]{margin-left:0}
+}
+@media(max-width:650px){
+  .plan-tools{font-size:13px;display:grid;grid-template-columns:repeat(3,1fr)}
+  .plan-tools button{padding:6px 2px;justify-content:center}
+  .plan-tools [data-site]{grid-row:3}
+}

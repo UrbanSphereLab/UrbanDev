@@ -1,0 +1,139 @@
+.atlas-overview {
+  --page-ink: #152e27;
+  --page-muted: #53665e;
+  --page-line: #c8d0c6;
+  --page-paper: #fbfbf7;
+  background: #f1f2ec;
+  color: var(--page-ink);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.atlas-overview > header { background: inherit; border-bottom: 1px solid var(--page-line) }
+.atlas-overview .wrap { width: min(1540px, 94%) }
+.atlas-overview .mast nav { gap: clamp(14px, 2.3vw, 38px) }
+.atlas-overview .mast nav :is(button,a) { color: var(--page-ink); font-weight: 550; font-size: 15px; background: none }
+.atlas-overview .mast nav button { height: 100% }
+.atlas-overview .mast nav button:hover { box-shadow: inset 0 -3px var(--accent) }
+.atlas-overview main.wrap { padding-top: clamp(16px, 1.5vw, 26px) }
+#overview, #scores, #agent-tasks { scroll-margin-top: 12px }
+.atlas-overview.with-evaluation > header { position: sticky; top: 0; z-index: 6; background: #f1f2ec }
+.atlas-overview.with-evaluation :is(#overview, #scores, #evaluation, #agent-tasks, #making-of) { scroll-margin-top: 72px }
+.atlas-overview.with-evaluation .mast nav { gap: clamp(14px, 1.9vw, 32px) }
+.atlas-overview.with-evaluation .mast nav a[href="#evaluation"] { color: #17674a }
+.atlas-overview.with-evaluation .mast nav :is(button,a) { white-space: nowrap }
+.atlas-overview.with-evaluation .mast nav button { min-height: 40px }
+@media(max-width:1000px) {
+  .atlas-overview.with-evaluation .mast .context { display: none }
+}
+@media(max-width:810px) {
+  .atlas-overview.with-evaluation .mast .context { display: block }
+  .atlas-overview.with-evaluation .mast nav { justify-content: space-between; gap: 0 }
+  .atlas-overview.with-evaluation .mast nav :is(button,a) { font-size: clamp(11px, 3.22vw, 14px) }
+  .atlas-overview.with-evaluation :is(#overview, #scores, #evaluation, #agent-tasks, #making-of) { scroll-margin-top: 90px }
+}
+#overview .comparison { display: grid; grid-template-columns: clamp(292px, 23vw, 356px) minmax(0, 1fr); gap: 20px }
+#overview .results-body { min-width: 0 }
+#overview .results-body[aria-busy=true] { min-height: 486px }
+#overview .score-panel h3 { margin: 0; font-size: 18px; font-weight: 600 }
+.atlas-overview #evaluation { border-top: 2px solid var(--page-ink); padding-top: 10px; margin-bottom: 42px }
+.atlas-overview #model-report { font-size: clamp(21px, 1.85vw, 29px); margin: 12px 0; font-weight: 620 }
+.atlas-overview #evaluation > p { margin: 0 0 24px; color: var(--page-muted); line-height: 1.72 }
+#overview .city-view { min-width: 0; align-self: start }
+#overview #scene { border: 0; background: var(--page-paper) }
+#overview #cameraBar { padding: 10px 12px 10px 19px; background: var(--page-paper) }
+#overview #cameraBar h1 { font-size: clamp(18px, 1.55vw, 25px); letter-spacing: 0 }
+#overview #cameraTabs button { padding-inline: clamp(10px, 1vw, 18px); font-weight: 550 }
+#overview #scene:not(:fullscreen,.expanded) #city3d { height: auto; aspect-ratio: 16/9 }
+#overview #cameraCaption { margin: 0 0 32px; padding: 10px 16px; background: var(--page-paper); font-size: 13px }
+#overview .score-panel {
+  display: flex; flex-direction: column; min-width: 0;
+  background: #102f2b; color: #f6f7f2; padding: clamp(17px, 1.8vw, 30px);
+}
+.atlas-overview .section-title, #overview .policy-summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+#overview h2, #agent-tasks h2 { font-size: clamp(21px, 1.85vw, 29px); font-weight: 620; letter-spacing: 0; line-height: 1.35 }
+.atlas-overview .section-title a:hover { text-decoration: underline; text-underline-offset: 4px }
+#overview .selected-policy { margin: auto 0; padding: 12px 0 }
+#overview .policy-summary { margin-bottom: 12px }
+#overview .policy-summary strong { font-weight: 550; font-size: clamp(38px, 3.7vw, 58px); letter-spacing: -.03em; line-height: 1.15; color: #ffd090 }
+#overview .policy-summary select {
+  color-scheme: dark; color: inherit; background: transparent; border: 0;
+  border-bottom: 1px solid #ffffff52; font-size: 16px; padding: 0; width: 8.5em;
+}
+#overview .policy-summary option { color: white; background: #153b34 }
+#overview .measures { display: grid; gap: clamp(8px, .82vw, 15px) }
+#overview .measures > div { display: grid; grid-template-columns: 4.2em 1fr 3.7em; align-items: center; gap: 10px; font-size: 14px }
+#overview .measures i { height: 5px; background: #ffffff20; position: relative }
+#overview .measures i::before { content: ''; display: block; height: 100%; width: var(--value); background: #83cdb2 }
+#overview .measures b { text-align: right; font-weight: 550 }
+#overview #scores { padding: 24px 0 40px; margin: 0; border: none; border-top: 2px solid var(--page-ink); background: none }
+.atlas-overview .section-title a { font-size: 14px; font-weight: 600; white-space: nowrap }
+#overview #scores p, #agent-tasks p { color: var(--page-muted); line-height: 1.72; font-size: 15px; margin: 9px 0 16px; max-width: none }
+#overview .track-table { overflow: auto; background: var(--page-paper); border-top: 2px solid var(--page-ink) }
+#overview table { min-width: 840px; font-size: 15px }
+#overview table :is(th,td) { width: auto; padding: 10px clamp(9px,1.25vw,21px); white-space: nowrap; text-align: right;
+  color: var(--page-ink); font-size: inherit; font-weight: 450; border-bottom: 1px solid #dce1da }
+#overview table th { background: var(--page-paper); position: static }
+#overview table th:first-child { text-align: left; position: sticky; left: 0; z-index: 1; min-width: 132px }
+#overview table thead th { background: #e2e9e0; font-size: 14px; font-weight: 600; padding-block: 14px }
+#overview table small { color: var(--page-muted); font-weight: 450 }
+#overview table tbody tr { cursor: auto }
+#overview table tbody tr:hover, #overview table tbody tr:hover th { background: #edf1ea }
+#overview table td:nth-child(2) { font-weight: 700 }
+#overview table td.component { background: linear-gradient(90deg, #b9e0ce80 var(--value), transparent var(--value)) no-repeat center / calc(100% - 12px) 65% }
+#overview table td:last-child { color: var(--page-muted) }
+#overview table button { display: block; height: auto; min-height: 24px; text-align: left; font: inherit;
+  border: 0; margin: 0; padding: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #bed0bf }
+#overview table button[aria-pressed=true], #overview table button:hover { font-weight: 650; color: #11674d }
+#overview .results-body p { font-size: 14px; margin: 12px 0 0 }
+#agent-tasks { border-top: 2px solid var(--page-ink); padding: 24px 0 42px }
+#agent-tasks .task-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px, 2vw, 34px); margin-top: 22px }
+#agent-tasks .task-grid section { display: flex; flex-direction: column; align-items: start }
+#agent-tasks img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #d4d9d0 }
+#agent-tasks h3 { font-size: clamp(17px, 1.35vw, 22px); font-weight: 620; margin: 16px 0 0 }
+#agent-tasks h3 span { color: #8b5122; margin-right: 12px; font-weight: 500; font-size: .85em }
+#agent-tasks .task-grid p { flex: 1; margin-bottom: 8px }
+#agent-tasks .task-grid button { background: none; border: 0; padding: 0; color: #185d4b; font-size: 14px }
+#agent-tasks .task-grid button:hover { text-decoration: underline; text-underline-offset: 3px }
+#agent-tasks .grading { margin: 22px 0 0; border-top: 1px solid var(--page-line); padding-top: 16px; font-size: 14px }
+@media(max-width:1350px) {
+  #overview .comparison { grid-template-columns: minmax(0,1fr); gap: 16px }
+  #overview .score-panel { padding: 18px 22px }
+  #overview .score-panel h3 { display: none }
+  #overview .selected-policy { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px; padding: 0 }
+  #overview .policy-summary { margin: 0; justify-content: center; flex-direction: column; gap: 4px }
+  #overview .measures { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 28px }
+}
+@media(max-width:850px) {
+  #overview #cameraTabs { display: none }
+  #overview #cameraTabs + #camera { display: block }
+  #overview .selected-policy { grid-template-columns: 136px minmax(0, 1fr); gap: 18px }
+}
+@media(max-width:760px) {
+  .atlas-overview .mast nav { justify-content: space-between; gap: 0 }
+  .atlas-overview .mast nav :is(a,button) { font-size: clamp(11px, 3.35vw, 14px) }
+  #overview .score-panel { display: flex; padding: 18px; gap: 0 }
+  #overview .selected-policy { display: block; padding: 0 }
+  #overview .policy-summary { flex-direction: row; justify-content: space-between; margin-bottom: 12px }
+  #overview .measures { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px 16px }
+  #overview .measures > div { gap: 4px; grid-template-columns: auto 1fr auto; font-size: 12px }
+  #overview #cameraBar { padding: 6px 8px }
+  #overview #cameraCaption { font-size: 12px; padding: 8px }
+  #overview .results-body[aria-busy=true] { min-height: 452px }
+  #overview table { font-size: 13px; min-width: 790px }
+  #overview table thead th { font-size: 12px }
+  #overview table :is(th,td) { padding: 9px }
+  #overview table th:first-child { min-width: 107px }
+  #agent-tasks .task-grid { grid-template-columns: 1fr; gap: 22px }
+  #agent-tasks h3 { margin-top: 11px }
+  .atlas-overview .section-title a { font-size: 12px }
+  #agent-tasks h2 { font-size: 19px }
+}
+@media(max-width:390px) {
+  .atlas-overview .context { font-size: 11px }
+  #overview .score-panel { padding: 14px }
+  #overview .measures { column-gap: 10px }
+  #overview #cameraCaption { font-size: 11px }
+  #agent-tasks h2 { font-size: 17px }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>812 号岛 · 潮湾建设与智能体评测</title>
+<link rel="stylesheet" href="../city-overview.css">
+<link rel="stylesheet" href="atlas.css">
+<link rel="stylesheet" href="ledger.css">
+</head>
+<body class="atlas-overview with-evaluation">
+<header><div class="wrap mast"><a class="brand" href="#making-of">UrbanDev</a>
+<nav><a href="#making-of">建设回放</a><a href="#overview">城市全景</a><a href="#agent-tasks">任务说明</a><a href="#scores">脚本对照</a><a href="#evaluation">模型评测</a></nav>
+<span class="context">Island Atlas　/　812 号岛</span></div></header>
+<main class="wrap">
+<section id="making-of">
+<div class="section-title"><h2>812 号岛制作记录</h2><div class="modes"><a id="data" download>下载建设档案 ↓</a></div></div>
+<p id="intro" role="status">正在读取地形、规划与逐月施工记录…</p>
+<div class="screening">
+<div class="screen">
+<canvas width="2160" height="1215" id="map" aria-label="潮湾等高线与逐月建设图，选择建筑可查看详情"></canvas>
+<div class="stamp"><b id="stamp"></b><span id="totals"></span></div>
+<div class="key">北 ↑　<span>200 m</span></div>
+<div class="transport"><button id="play" disabled>▶ 播放</button><input id="month" aria-label="建设月份" type="range" min="0" value="0" step="1"><button id="speed">1×</button></div>
+</div>
+<nav id="chapters" aria-label="建设阶段"></nav>
+</div>
+<div id="planning" hidden>
+<div class="plan-tools" role="group" aria-label="切换规划图层">
+<button data-layer="water" aria-pressed="false">天然汇流</button>
+<button data-layer="green" aria-pressed="false">预留绿地</button>
+<button data-layer="ditch" aria-pressed="false">拟建截水沟</button>
+<button data-layer="risk" aria-pressed="false">排水复核</button>
+<button data-layer="access" aria-pressed="false">入户详设</button>
+<button data-site="L0043">定位工场 L0043</button>
+<button data-site="L0091">定位鹿桥 L0091</button>
+<button id="clearLayers">恢复全岛</button>
+</div>
+<p id="planHint" hidden></p>
+</div>
+<div class="under"><button id="book" aria-expanded="false">＋ 施工日志与地块详情</button><span id="news"></span><a href="#game-rules">游戏规则 ↓</a></div>
+<div id="notes" hidden><div><h3 id="selected">月度建设</h3><p id="explain"></p></div><ol id="events"></ol></div>
+</section>
+<div id="overview">
+<div class="city-view"><section id="scene">
+<div id="cameraBar"><h1>812 号岛 · 潮湾</h1><div id="cameraTabs"></div><button id="expandCity" aria-label="全屏查看">⛶</button></div>
+<div id="city3d"><img id="photo" hidden alt="812 号岛 L0043 · UE 入口复建"><canvas width="2160" height="1215" id="plan" aria-label="终局城市总图与公交线"></canvas>
+<div id="zoom"><button aria-label="放大">＋</button><button aria-label="缩小">－</button><button aria-label="恢复全景">⟲</button></div></div>
+</section><p id="cameraCaption"></p>
+<details id="sources"><summary>工场街区 · 实拍地点、素材来源与试建范围</summary>
+<p id="viewRecord" hidden></p>
+<p id="cafeSources" hidden><b>L0299 · 街角咖啡馆</b>　店面和室内按潮心区 R0119 的虚构地块设计。<a href="https://polyhaven.com/a/red_brick_03">红砖</a>、<a href="https://polyhaven.com/a/wood_table_001">木纹</a>、<a href="https://polyhaven.com/a/chinese_armchair">扶手椅</a>和<a href="https://polyhaven.com/a/flower_gazania">勋章菊</a>等取自 Poly Haven 的 CC0 素材。原始采样城市与街区未核实。仅所示视角通过静帧质检，尚未验收进店和交互。</p>
+<p>旧金山恶魔岛 Electric Shop，来自 Dietmar Rabich 的 <a href="https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Electric_Shop_--_2022_--_3092.jpg">正面实拍</a>和<a href="https://commons.wikimedia.org/wiki/File:San_Francisco_(CA,_USA),_Alcatraz,_Electric_Shop_--_2022_--_3095.jpg">斜面实拍</a>。门板、墙体、百叶、台阶等按照片重建并重新投射纹理，尺寸为估算，改作沿用 <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>。模拟落点在潮心区 R0117 沿线，入口试建与整岛规划分开验收。</p>
+<p id="homeSources" hidden><b>L0151 · 两层木屋与入户步道</b>　潮心区 R0103 是虚构选址。外墙和门廊使用 Poly Haven 的 <a href="https://polyhaven.com/a/wood_planks_grey">灰木板</a>、<a href="https://polyhaven.com/a/wood_table_001">木纹</a>、<a href="https://polyhaven.com/a/concrete_floor_02">混凝土</a>和<a href="https://polyhaven.com/a/planter_box_01">木花箱</a>。信箱漆面取材于<a href="https://polyhaven.com/a/box_profile_metal_sheet">金属板</a>。这些素材采用 CC0 许可，采样地未核实。窗帘褶皱和布纹由程序生成。</p>
+<p id="timberSources" hidden><b>L0382 · 木廊咖啡馆与坡道</b>　潮心区 R0121 为虚构选址。<a href="https://polyhaven.com/a/wood_planks_grey">外墙木板</a>、<a href="https://polyhaven.com/a/wood_table_001">台面木纹</a>、<a href="https://polyhaven.com/a/concrete_floor_02">室内混凝土</a>、<a href="https://polyhaven.com/a/brushed_concrete">坡道拉毛混凝土</a>和<a href="https://polyhaven.com/a/leaf_scattered_gravel">沟边碎石</a>来自 Poly Haven 的 CC0 素材，采样城市与街区未核实。仅展示通过审核的静帧。</p>
+<p id="streetSources" hidden><b>道路与绿地</b>　<a href="https://polyhaven.com/a/asphalt_02">沥青骨料</a>、<a href="https://polyhaven.com/a/worn_asphalt">磨损沥青</a>、<a href="https://polyhaven.com/a/herringbone_pavement_02">人字铺砖</a>、<a href="https://polyhaven.com/a/leaf_scattered_gravel">落叶碎石</a>和<a href="https://polyhaven.com/a/aerial_grass_rock">草坡</a>来自 Poly Haven 的 CC0 素材。采样城市与街区未核实。路面修补痕迹和雨水口按虚构道路建模，未验证排水能力。</p>
+<p>潮湾为虚构岛屿。工场街区按 812 的地块建模。植被、沿街物件和部分材质来自 <a href="https://polyhaven.com/">Poly Haven</a> 的 CC0 素材，未核实原始采样地。街区为 UE 设计场景。</p>
+<p>绿色搪瓷灯按原片重建。另配 Poly Haven 的 <a href="https://polyhaven.com/a/wood_peeling_paint_weathered">旧漆木材微表面</a>、<a href="https://polyhaven.com/a/concrete_floor_02">混凝土地面</a>、<a href="https://polyhaven.com/a/painted_wooden_bench">木凳</a>和<a href="https://polyhaven.com/a/fire_hydrant">消防栓</a>，均为 CC0，采样地未核实。</p></details></div>
+<section id="agent-tasks"><div class="section-title"><h2>智能体要完成哪些任务？</h2><a href="#overview">回到全景 ↑</a></div>
+<p>风暴来临前，住在同一区的工匠和配送员需要决定把下一班留给哪件事。每个班次只能做一个动作，订单、库存和避险机会由全城共享。</p>
+<div class="task-grid">
+<section><canvas width="960" height="540"></canvas><h3><span>01</span>把货送到有需求的街区</h3><p>本地买的货只能在其他区卖。按路网距离支付车费，预判到站时还剩多少买家。</p><button data-task="sell">查看跨区销售 ↗</button></section>
+<section><canvas width="960" height="540"></canvas><h3><span>02</span>和另一队签一份联单</h3><p>工匠和配送员分别报酬金。报价太高容易落选，报价太低可能赚不回备货和耽误的时间。</p><button data-task="delivery">查看共同交付 ↗</button></section>
+<section><canvas width="960" height="540"></canvas><h3><span>03</span>为整个街区筑起防线</h3><p>预警只提前一个班次。两个不同队伍的互补角色要同时参与防潮，施工成果惠及全区。</p><button data-task="fortified">查看防潮搭档 ↗</button></section>
+</div></section>
+<section id="scores"><div class="section-title"><h2>离线策略对照 · 潮汐与生计</h2><a id="controls" download>下载脚本结果 ↓</a></div>
+<p>11 支脚本队伍各控制 20 人，在同一座城市里完成 12 个班次。这里显示同局竞争结果，脚本不参与模型排名。</p><div class="comparison"></div></section>
+</div>
+<section id="evaluation"><div class="section-title"><h2 id="model-report">模型评测</h2><a href="#game-rules">查看规则 ↓</a></div></section>
+<section id="game-rules"><div class="section-title"><h2>游戏规则 · 订单还是防潮？</h2><a href="#asset-library">城市资产图鉴 ↓</a></div>
+<div class="rules"><article><h3>十区共享一套市场</h3><p>每队在每区分到一位工匠、一位配送员。每人起始 32 元，每班租金 2 元，最多携带两份物资。系统按已建成的营业点和路网计算跨区车费，移动占一班。</p></article>
+<article><h3>签约后各押 5 元</h3><p>两人须来自不同队伍。下一班双方交付才付款，单方违约会损失押金和信用，守约方退押金。不能用重复结对、来回走动或单纯报价换分。</p></article>
+<article><h3>风暴的代价</h3><p>成功配对的两位防潮参与者各花 2 元。预警无人响应时，风暴会让当地居民各损失 6 元，供应也会变紧。站点移动按班次结算，未模拟逐步行走。</p></article></div>
+<p>净收益 25 分、联合交付 35 分、跨区贸易 15 分、防潮 15 分、服务范围 10 分。每次违约扣 12 分。每轮同时收集各队决策，结算时核对库存、押金和资金总额。20 人全程有效的队伍才有完整成绩。</p>
+</section>
+<section id="asset-library"><div class="section-title"><h2>城市资产图鉴</h2><a href="#sources">查看素材来源</a></div>
+<p>下列 884 处为规划地块。仅 L0043 工场入口绑定了有明确地点的实拍照片。街景通过质检后，整栋模型仍需单独验收。</p>
+<p><b>L0043 · 工场入口采样自旧金山恶魔岛</b>　<a href="#sources" id="sourceLink">采样地及原片 ↗</a>　<button id="visitLot">查看工场选址 ↗</button>　<span id="study"></span></p>
+<p id="homeEntry" hidden><b>L0151 · 两层木屋</b>　虚构地块 R0103，纹理采样地未核实。　<a href="#sources" id="homeSourceLink">查看素材来源 ↗</a>　<button id="visitHome">查看住宅选址 ↗</button></p>
+<p id="timberEntry" hidden><b>L0382 · 木廊咖啡馆</b>　潮心区 R0121 为虚构选址，材质采样地未核实。　<a href="#sources" id="timberSourceLink">查看素材来源 ↗</a>　<button id="visitTimber">查看木廊店选址 ↗</button></p>
+<p id="cafeEntry" hidden><b>L0299 · 街角咖啡馆</b>　潮心区 R0119 为虚构选址，素材采样地未核实。　<a href="#sources" id="cafeSourceLink">查看素材来源 ↗</a>　<button id="visitCafe">查看咖啡馆选址 ↗</button></p>
+<div class="picker"><select id="district" aria-label="选择街区"></select><select id="kind" aria-label="建筑用途"></select><input id="search" type="search" aria-label="搜索地块" placeholder="地块或道路编号"><span id="count"></span></div>
+<div id="shelf"></div><div class="paging"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></div></section>
+</main><script type="module" src="atlas.js"></script></body></html>
